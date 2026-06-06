@@ -1,4 +1,4 @@
-> ⚠️ Deprecated — use @mailgent/sdk. This package is a compatibility shim that now targets api.mailgent.dev.
+> ⚠️ Deprecated — use @mailgent-dev/sdk. This package is a compatibility shim that now targets api.mailgent.dev.
 
 # Loomal Node.js SDK
 

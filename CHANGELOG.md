@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.7.0] — 2026-06-06
 
 ### Deprecated
-- `@loomal/sdk` is now a compatibility shim. Migrate to `@mailgent/sdk`
+- `@loomal/sdk` is now a compatibility shim. Migrate to `@mailgent-dev/sdk`
   (https://docs.mailgent.dev/migrate).
 
 ### Changed

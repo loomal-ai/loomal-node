@@ -25,7 +25,7 @@ export class Loomal {
     if (!deprecationWarned) {
       deprecationWarned = true
       console.warn(
-        "[@loomal/sdk] is deprecated and will stop receiving updates. Migrate to @mailgent/sdk (https://docs.mailgent.dev/migrate). Your identity+buyer calls now default to api.mailgent.dev.",
+        "[@loomal/sdk] is deprecated and will stop receiving updates. Migrate to @mailgent-dev/sdk (https://docs.mailgent.dev/migrate). Your identity+buyer calls now default to api.mailgent.dev.",
       )
     }
 

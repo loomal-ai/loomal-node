@@ -1,7 +1,7 @@
 {
   "name": "@loomal/sdk",
   "version": "0.7.0",
-  "description": "DEPRECATED — compatibility shim for @mailgent/sdk (now defaults to api.mailgent.dev). Official Node.js SDK for the Loomal API — identity infrastructure for AI agents and Loomal Pay (x402 paywall). Migrate to @mailgent/sdk.",
+  "description": "DEPRECATED — compatibility shim for @mailgent-dev/sdk (now defaults to api.mailgent.dev). Official Node.js SDK for the Loomal API — identity infrastructure for AI agents and Loomal Pay (x402 paywall). Migrate to @mailgent-dev/sdk.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
