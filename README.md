@@ -1,3 +1,5 @@
+> ⚠️ Deprecated — use @mailgent/sdk. This package is a compatibility shim that now targets api.mailgent.dev.
+
 # Loomal Node.js SDK
 
 The official Node.js/TypeScript SDK for the [Loomal API](https://docs.loomal.ai) -- identity, mail, vault, calendar, and **Loomal Pay** for AI agents.

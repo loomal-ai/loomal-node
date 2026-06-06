@@ -8,7 +8,9 @@ import { CalendarResource } from "./resources/calendar"
 import { PaymentsResource } from "./resources/payments"
 import type { LoomalConfig } from "./types"
 
-const DEFAULT_BASE_URL = "https://api.loomal.ai"
+const DEFAULT_BASE_URL = "https://api.mailgent.dev"
+
+let deprecationWarned = false
 
 export class Loomal {
   readonly identity: IdentityResource
@@ -20,11 +22,20 @@ export class Loomal {
   readonly payments: PaymentsResource
 
   constructor(config: LoomalConfig) {
-    if (!config.apiKey) {
-      throw new Error("Loomal API key is required. Pass { apiKey: 'loid-...' } or set LOOMAL_API_KEY env var.")
+    if (!deprecationWarned) {
+      deprecationWarned = true
+      console.warn(
+        "[@loomal/sdk] is deprecated and will stop receiving updates. Migrate to @mailgent/sdk (https://docs.mailgent.dev/migrate). Your identity+buyer calls now default to api.mailgent.dev.",
+      )
     }
 
-    const http = new HttpClient(config.baseUrl || DEFAULT_BASE_URL, config.apiKey)
+    const apiKey =
+      config.apiKey || process.env.MAILGENT_API_KEY || process.env.LOOMAL_API_KEY
+    if (!apiKey) {
+      throw new Error("Loomal API key is required. Pass { apiKey: 'loid-...' } or set MAILGENT_API_KEY (or legacy LOOMAL_API_KEY) env var.")
+    }
+
+    const http = new HttpClient(config.baseUrl || DEFAULT_BASE_URL, apiKey)
 
     this.identity = new IdentityResource(http)
     this.mail = new MailResource(http)
