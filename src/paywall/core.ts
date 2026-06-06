@@ -91,8 +91,8 @@ export type RedeemResponse =
 
 export interface PaywallConfig {
   /**
-   * Loomal API key (loid-…). Reads from `LOOMAL_API_KEY` or
-   * `SELLER_LOOMAL_API_KEY` env vars when omitted.
+   * Loomal API key (loid-…). Reads from `MAILGENT_API_KEY` (preferred) or the
+   * legacy `LOOMAL_API_KEY` / `SELLER_LOOMAL_API_KEY` env vars when omitted.
    */
   apiKey?: string
   /** Override the API base URL. Defaults to https://api.loomal.ai. */
@@ -116,12 +116,14 @@ export interface PaywallRouteOptions {
 function resolveApiKey(explicit?: string): string {
   const key =
     explicit ??
+    process.env.MAILGENT_API_KEY ??
     process.env.LOOMAL_API_KEY ??
+    process.env.SELLER_MAILGENT_API_KEY ??
     process.env.SELLER_LOOMAL_API_KEY ??
     ""
   if (!key.startsWith("loid-")) {
     throw new Error(
-      "Loomal paywall: missing API key. Pass `apiKey` or set LOOMAL_API_KEY in your environment.",
+      "Loomal paywall: missing API key. Pass `apiKey` or set MAILGENT_API_KEY (or legacy LOOMAL_API_KEY) in your environment.",
     )
   }
   return key

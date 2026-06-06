@@ -5,6 +5,21 @@ All notable changes to `@loomal/sdk` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] — 2026-06-06
+
+### Deprecated
+- `@loomal/sdk` is now a compatibility shim. Migrate to `@mailgent-dev/sdk`
+  (https://docs.mailgent.dev/migrate).
+
+### Changed
+- Default base URL for the `Loomal` client now points to
+  `https://api.mailgent.dev` (was `https://api.loomal.ai`). Passing an explicit
+  `baseUrl` is unaffected.
+- API key resolution now prefers `MAILGENT_API_KEY` and falls back to the legacy
+  `LOOMAL_API_KEY` (and `SELLER_MAILGENT_API_KEY` / `SELLER_LOOMAL_API_KEY` for
+  the paywall middleware), so existing `LOOMAL_API_KEY` users keep working.
+- Constructing a `Loomal` client emits a one-time deprecation warning.
+
 ## [0.5.0] — 2026-05-13
 
 ### Added
